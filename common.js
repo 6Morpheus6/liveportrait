@@ -25,9 +25,8 @@ module.exports = {
         venv: "env",
         path: "app",
         message: [
-          "pip install gradio devicetorch",
-          "pip install -r {{platform==='darwin' ? 'requirements_macOS.txt' : 'requirements.txt'}}",
-          "pip install \"pydantic>=2.0,<2.11.0\""
+          "uv pip install -r {{platform==='darwin' ? 'requirements_macOS.txt' : 'requirements.txt'}}",
+          "uv pip install \"pydantic>=2.0,<2.11.0\""
         ]
       }
     },
@@ -37,7 +36,7 @@ module.exports = {
       params: {
         venv: "env",
         path: "app",
-        message: "pip install onnxruntime==1.19.2"
+        message: "uv pip install onnxruntime==1.19.2"
       }
     },
     {
@@ -47,13 +46,6 @@ module.exports = {
         message: "python setup.py build install",
         path: "app/src/utils/dependencies/XPose/models/UniPose/ops",
         venv: "{{path.resolve(cwd, 'app/env')}}"
-      }
-    },
-    {
-      when: "{{platform !== 'linux'}}",
-      method: "fs.link",
-      params: {
-        venv: "app/env"
       }
     },
     {
