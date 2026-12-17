@@ -26,7 +26,8 @@ module.exports = {
         path: "app",
         message: [
           "uv pip install -r {{platform==='darwin' ? 'requirements_macOS.txt' : 'requirements.txt'}} --index-strategy unsafe-best-match",
-          "uv pip install \"pydantic>=2.0,<2.11.0\""
+          "uv pip install \"pydantic>=2.0,<2.11.0\"",
+          "uv pip install huggingface_hub==0.36.2"
         ]
       }
     },
